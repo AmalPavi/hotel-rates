@@ -1,0 +1,4 @@
+serpapi.env*
+tracker.log
+dashboard.tmp
+__pycache__/

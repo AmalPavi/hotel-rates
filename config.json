@@ -1,0 +1,20 @@
+{
+  "check_time": "11:00",
+  "days_ahead": [1],
+  "adults": 2,
+  "keep_searches_in_reserve": 5,
+  "hotels": [
+    {"name": "Hotel South Regency", "token": "ChcIoJ_izq_t6NEPGgsvZy8xdGdfZGd6dxAB"},
+    {"name": "Hotel Aiswarya", "token": "ChcI8b7w6Mn43fs5GgsvZy8xdGQ3MGZoOBAB"},
+    {"name": "Townbridge Hotels & Suites", "token": "ChoIjI25yLjFrLblARoNL2cvMTFmdDY1OHN5NxAB"},
+    {"name": "Hotel Excellency", "token": "ChcIlZnawOmErblIGgsvZy8xdGdrZnFrMRAB"}
+  ],
+  "category_rules": [
+    ["Suite", ["suite"]],
+    ["Executive", ["executive"]],
+    ["Superior", ["superior", "premium"]],
+    ["Deluxe", ["deluxe", "delux"]],
+    ["Family", ["family", "triple", "quad", "combo"]],
+    ["Standard", ["standard", "classic", "economy", "budget"]]
+  ]
+}
