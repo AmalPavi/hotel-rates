@@ -1,0 +1,40 @@
+name: Daily hotel rates
+
+on:
+  schedule:                  # times are UTC; India is 5:30 ahead
+    - cron: "30 5 * * *"     # 11:00 am IST
+    - cron: "7 6 * * *"      # 11:37 am IST, backup
+    - cron: "47 6 * * *"     # 12:17 pm IST, backup
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Check now, even if it is early or already done today (uses 4 searches)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hotel-rates
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Check prices
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY || secrets.SERIP_API_KEY || secrets.SERP_API_KEY }}
+        run: python3 tracker.py ${{ inputs.force && '--force' || '' }}
+      - name: Save prices
+        if: always()
+        run: |
+          git config user.name "hotel-rates"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rates.db dashboard.html
+          git diff --cached --quiet || git commit -m "Hotel rates $(TZ=Asia/Kolkata date '+%d %b %Y %H:%M')"
+          git push
